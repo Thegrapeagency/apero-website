@@ -41,48 +41,6 @@
   $$('[data-sluit-menu]').forEach(function (b) { b.addEventListener('click', function () { zetMenu(false); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && menu.classList.contains('open')) zetMenu(false); });
 
-  /* ---------- klok: waar is het nu tijd ---------- */
-  function uurIn(tz) {
-    try {
-      var s = new Intl.DateTimeFormat('nl-NL', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-      var p = s.split(':'); return { t: s, h: +p[0], m: +p[1] };
-    } catch (e) { return null; }
-  }
-  function stand(h, m) {
-    var x = h + m / 60;
-    if (x >= 17.5 && x < 20.5) return 'aan tafel';
-    if (x >= 20.5 && x < 23.5) return 'het eten';
-    if (x >= 16 && x < 17.5) return 'bijna';
-    if (x >= 12 && x < 16) return 'de middag';
-    if (x >= 6 && x < 12) return 'de ochtend';
-    return 'de nacht';
-  }
-  function tikKlok() {
-    $$('[data-tz]').forEach(function (el) {
-      var u = uurIn(el.getAttribute('data-tz')); if (!u) return;
-      var t = $('.t', el), st = $('.st', el);
-      if (t) t.textContent = u.t;
-      var s = stand(u.h, u.m);
-      if (st) st.textContent = s;
-      el.classList.toggle('nu', s === 'aan tafel');
-    });
-    var k = $('#klok');
-    if (k) {
-      var u = uurIn('Europe/Amsterdam'), a = uurIn('Europe/Athens');
-      if (u && a) {
-        var zin = 'Het is ' + u.t + ' in Utrecht. ';
-        var su = stand(u.h, u.m), sa = stand(a.h, a.m), x = u.h + u.m / 60;
-        if (su === 'aan tafel') zin += 'Tijd voor een aperitief.';
-        else if (sa === 'aan tafel') zin += 'In Athene is het ' + a.t + ': daar zit men al.';
-        else if (su === 'bijna') zin += 'Nog even.';
-        else if (x >= 6 && x < 16) { var n = Math.round(17.5 - x); zin += 'Nog ' + (n <= 1 ? 'een uur' : n + ' uur') + ' tot het aperitief.'; }
-        else zin += 'Het aperitief is voorbij. Morgen weer, rond zes.';
-        k.lastChild.textContent = zin;
-      }
-    }
-  }
-  tikKlok(); setInterval(tikKlok, 30000);
-
   /* ---------- rustige reveal ---------- */
   var rv = $$('.rv');
   if ('IntersectionObserver' in w && rv.length) {
