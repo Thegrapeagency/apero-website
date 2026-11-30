@@ -350,7 +350,6 @@ function voorpagina() {
   const hoofd = OP_SLUG['athene-1814'];
   const nieuw = ['spanje-1974-en-nu', 'wie-betaalt', 'ombra'].map((s) => OP_SLUG[s]).filter(Boolean);
   const tweede = OP_SLUG['jenever-en-het-loon'];
-  const steden = ['Porto', 'Madrid', 'Utrecht', 'Milaan', 'Athene', 'Beiroet'].map((n) => PLEKKEN.find((p) => p.naam === n));
   const telReeks = (id) => PUBLIEK.filter((v) => v.serie === id).length;
   const vragen = [
     ['Waarom wordt ouzo wit als je er water bij doet?', 'louche-effect'],
@@ -373,7 +372,6 @@ function voorpagina() {
   const body = `<section class="welkom">
 <div class="achter" aria-hidden="true"><img src="/assets/motion/fresco-terras-poster.jpg" alt="" loading="eager" decoding="async"><video autoplay muted loop playsinline preload="metadata" poster="/assets/motion/fresco-terras-poster.jpg"><source src="/assets/motion/fresco-terras.mp4" type="video/mp4"></video></div>
 <div class="w"><div class="tekst-kol">
-<p class="klok" id="klok"><span class="punt" aria-hidden="true"></span><span>Tijd voor een aperitief.</span></p>
 <h1 class="merkkop"><span class="lockup">APÉR<span class="flower" aria-hidden="true"></span><span class="sr">O</span></span><span class="cul">Culture</span></h1>
 <p class="kop-l slogan">Het aperitief, <em>van Rome tot jouw terras.</em></p>
 <p class="stand">APÉRO Culture is een magazine over de aperitiefcultuur van Europa en de Middellandse Zee. Over wat er in het glas zat, wat er op tafel stond en wie er aanschoof, door de eeuwen heen.</p>
@@ -405,9 +403,6 @@ function voorpagina() {
 </div>
 <a href="${hoofd.url}?v=m" aria-label="Lees ${esc(hoofd.titel)}">${beeldHTML(hoofd, 'boog', 'eager')}</a>
 </div></div></section>
-<nav class="band" aria-label="Hoe laat het nu is"><div class="w"><div class="in">
-${steden.map((p) => `<a href="/steden.html#stad-${slugify(p.naam)}" data-tz="${p.tz}"><b>${p.naam}</b><span class="t">--:--</span><span class="st"></span></a>`).join('')}
-</div></div></nav>
 
 <section class="blok"><div class="w">
 <div class="bkop"><div><span class="lbl">Nieuw aan tafel</span><h2 class="kop-l">Andere tafels, andere regels</h2></div><a class="tekstlink" href="/verhalen/">Alle ${PUBLIEK.length} verhalen</a></div>
@@ -491,14 +486,14 @@ function steden() {
   }).join('');
   const lengtes = [-5, 0, 5, 10, 15, 20, 25, 30, 35].map((l) => `<line x1="${X(l)}" y1="0" x2="${X(l)}" y2="560" stroke="var(--line)" stroke-dasharray="2 6"/>`).join('');
   const svg = `<svg viewBox="0 0 1000 560" role="img" aria-labelledby="kaart-titel kaart-uitleg"><title id="kaart-titel">Steden in APÉRO</title><desc id="kaart-uitleg">Elke stip is een stad waar een verhaal speelt. Hoe groter de stip, hoe meer verhalen.</desc>${lengtes}${punten}
-<text x="16" y="546" font-family="Hanken Grotesk, sans-serif" font-size="13" fill="var(--ink-50)">West · het aperitief begint later</text><text x="984" y="546" text-anchor="end" font-family="Hanken Grotesk, sans-serif" font-size="13" fill="var(--ink-50)">Oost · daar zit men al</text></svg>`;
+</svg>`;
   const body = `<header class="pkop"><div class="w">
 <span class="lbl">Steden</span><h1 class="kop-xl">Waar het aperitief zich afspeelt</h1>
-<p class="lede">Het zes-uurmoment trekt elke avond van oost naar west over de kaart. In Beiroet zit men al als Porto nog aan het werk is. Kies een stad.</p>
+<p class="lede">Van Porto tot Beiroet: de steden waar onze verhalen over de aperitiefcultuur spelen. Kies een stad.</p>
 </div></header>
 <section class="blok" style="padding-top:20px"><div class="w">
 <div class="kaartvlak">${svg}</div>
-<div class="stad-lijst">${perStad.map(({ p, v }) => `<div class="stad" id="stad-${slugify(p.naam)}"><h3>${p.naam}<small>${p.land} · <span data-tz="${p.tz}"><span class="t"></span></span></small></h3><ul>${v.map((x) => `<li><a href="${x.url}?v=m">${esc(x.titel)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+<div class="stad-lijst">${perStad.map(({ p, v }) => `<div class="stad" id="stad-${slugify(p.naam)}"><h3>${p.naam}<small>${p.land}</small></h3><ul>${v.map((x) => `<li><a href="${x.url}?v=m">${esc(x.titel)}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>
 ${nieuwsbriefBlok('steden')}`;
   return html({ titel: 'Steden · APÉRO Culture', omschrijving: 'Van Porto tot Beiroet: de steden waar de verhalen van APÉRO spelen.', pad: '/steden.html', actief: '/steden.html', body });
