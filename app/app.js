@@ -15,10 +15,12 @@ function tril(ms){try{if(navigator.vibrate)navigator.vibrate(ms||10)}catch(e){}}
 function romein(i){return ['I','II','III','IV','V','VI','VII','VIII'][i]||''}
 
 /* ---------- leeslijsten: magazine + werelden ---------- */
+/* elk artikel heeft een korte (k), middellange (m) en soms lange (l) versie: de app toont de volledigste */
+function artHtml(A){return A.l||A.m||A.k||A.html||''}
 function magItems(){
   var uit=[];
   DATA.edities.forEach(function(E,e){E.arts.forEach(function(A,a){
-    uit.push({soort:'mag',key:e+'-'+a,kop:E.titel,sub:E.sub,tag:A.tag,t:A.t,html:A.html,img:A.img,ed:e,art:a,groep:'e'+e});
+    uit.push({soort:'mag',key:e+'-'+a,kop:E.titel,sub:E.sub,tag:A.tag,t:A.t,html:artHtml(A),img:A.img,ed:e,art:a,groep:'e'+e});
   })});
   return uit;
 }
